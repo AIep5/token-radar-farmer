@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmer-First Ledger: pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <p class="kicker">Token launch radar &middot; snapshot 2026-11-14</p>
+      <h1>Farmer-First Ledger</h1>
+      <p class="lede">Every protocol below records no token. The ledger ranks them by what a token
+      would be worth if the protocol's record stayed as it is &mdash; and hands each one a
+      farm plan with a dollar cost and a time, so a reader can work the position
+      instead of only watching it.</p>
+    </div>
+    <dl class="masthead-stats" id="masthead-stats"></dl>
+  </div>
+</header>
+<section class="model-strip" id="model-strip" aria-label="How the model was tested"></section>
+<nav class="controls" aria-label="Board controls">
+  <label>Search <input id="q" type="search" placeholder="protocol name or slug" autocomplete="off"></label>
+  <label>Category <select id="cat"><option value="">All categories</option></select></label>
+  <label>Sort by
+    <select id="sort">
+      <option value="implied">Implied value</option>
+      <option value="cheapest">Cheapest to farm</option>
+      <option value="payback">Fastest payback</option>
+      <option value="gasvalue">Value per gas $</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day growth</option>
+    </select>
+  </label>
+  <p class="filter-note" id="filter-note" hidden></p>
+</nav>
+<main>
+  <section id="detail" aria-label="Farm card"></section>
+  <section id="board-wrap" aria-label="The board">
+    <h2 id="board-title">The board</h2>
+    <p class="board-sub" id="board-sub"></p>
+    <div class="table-scroll">
+      <table id="board">
+        <thead>
+          <tr>
+            <th>#</th><th>Protocol</th><th>Category</th><th>TVL</th><th>7d</th>
+            <th>Age</th><th>Implied value</th><th>Farm cost</th><th>Payback</th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+    <p class="board-foot" id="board-foot"></p>
+  </section>
+  <section id="live-wrap" aria-label="Live tokens">
+    <h2>Live tokens: the market's own values</h2>
+    <p class="board-sub">Protocols whose token already trades are never mixed into the board.
+    Their market caps are the anchors the ledger's curve was fitted on.</p>
+    <div class="table-scroll">
+      <table id="live">
+        <thead>
+          <tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Market cap</th><th>mcap / TVL</th><th>7d</th></tr>
+        </thead>
+        <tbody id="live-body"></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="method" aria-label="Method">
+    <h2>How the ledger prices a protocol</h2>
+    <div id="method-body"></div>
+  </section>
+</main>
+<footer>
+  <p>Values are the ledger's own claim from the sealed snapshot, never a promise that a
+  token will be issued or what it will be worth. A protocol that records no token may
+  still have one its record does not carry.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
